@@ -21,6 +21,11 @@ RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 ## Use the image for secend stage
 FROM python:3.12-slim
 
+LABEL maintainer="Your Name"
+LABEL version="1.0"
+LABEL description="Your first flask app run through container"
+
+
 WORKDIR /app
 
 ## Mehod 1 for packages setup start
@@ -32,8 +37,12 @@ WORKDIR /app
 COPY --from=builder /install /usr/local
 ## Mehod 2 for packages setup end
 
+ENV PORT=5000
+ENV DEBUG=false
+
 COPY . .
 
-EXPOSE 5000
+EXPOSE $PORT
 
-CMD [ "python", "app.py" ]
+ENTRYPOINT [ "python" ]
+CMD [ "app.py" ]
